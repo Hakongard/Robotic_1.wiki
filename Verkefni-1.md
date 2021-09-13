@@ -1,6 +1,7 @@
 ## Hluti 1
 ### Færsla framm og til baka 
 * [Video](https://youtu.be/Ed12dyWVXcc)
+![](https://github.com/Hakongard/Robotic_1/blob/main/suicide.png)
 ```c++
 #pragma config(Motor,  port1,           rightMotor,    tmotorNormal, openLoop)
 #pragma config(Motor,  port10,           leftMotor,     tmotorNormal, openLoop)
@@ -42,6 +43,7 @@ task main()
 ## Hluti 2
 ### Færsla framm og til baka með Encoder
 * [Video](https://youtu.be/ovqrO6doy54)
+* ![](https://github.com/Hakongard/Robotic_1/blob/main/Encoder.png)
 ```c++
 #pragma config(Sensor, dgtl1,  rightEncoder,        sensorQuadEncoder)
 #pragma config(Sensor, dgtl3,  leftEncoder,         sensorQuadEncoder)
@@ -112,6 +114,7 @@ task main()
 ## Hluti 1
 ### Færsla framm og snúningar
 * [Video](https://youtu.be/7RSFaYBU1KY)
+* ![](https://github.com/Hakongard/Robotic_1/blob/main/v1c.png)
 ```c++
 #pragma config(Sensor, dgtl1,  rightEncoder,        sensorQuadEncoder)
 #pragma config(Sensor, dgtl3,  leftEncoder,         sensorQuadEncoder)
