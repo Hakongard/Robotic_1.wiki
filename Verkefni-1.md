@@ -1,9 +1,42 @@
 ## Hluti 1
 ### Færsla framm og til baka 
 * [Video](https://youtu.be/Ed12dyWVXcc)
+```c++
+#pragma config(Motor,  port1,           rightMotor,    tmotorNormal, openLoop)
+#pragma config(Motor,  port10,           leftMotor,     tmotorNormal, openLoop)
+
+const int BASETIME = 1200;
+
+/* Þetta fall lætur mótorana fara af stað. Ég þurfti að seta mismunandi kraft á þá til að fá sem nákvamæmustu keyrslu*/
+void drive( int time, int f_b)
+{
+	motor[rightMotor] = 110 * f_b;
+	motor[leftMotor] = 95 * f_b;
+	wait1Msec(time);
+}
+
+void stopMotor(int stopTime) /* Fallið stoppar mótorana svo þeir haldi ekki bara áfram*/
+{
+	motor[rightMotor] = 0;
+	motor[leftMotor] = 0;
+	wait1Msec(stopTime);
+}
+
+task main()
+{
+	wait1Msec(2000);
+	for( int i =1; i < 6; i++) /* loopan hætir þegar hun er búin að keyra fimm sinnum */ 
+	{
+		drive(BASETIME * i, 1); /* Kalla á föllin set einn til að fara áfram og mínus einn til að að fara aftur á bak*/
+		stopMotor(500);
+		drive(BASETIME * i, -1);
+		stopMotor(500);
+	}
+	stopAllTasks(); /* Stopar allt þegar loopan er buin */
+}
+```
 
 ***
-
 
 
 ## Hluti 2
