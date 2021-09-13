@@ -42,10 +42,76 @@ task main()
 ## Hluti 2
 ### Færsla framm og til baka með Encoder
 * [Video](https://youtu.be/ovqrO6doy54)
+```c++
+#pragma config(Sensor, dgtl1,  rightEncoder,        sensorQuadEncoder)
+#pragma config(Sensor, dgtl3,  leftEncoder,         sensorQuadEncoder)
+#pragma config(Motor,  port10,           rightMotor,    tmotorNormal, openLoop)
+#pragma config(Motor,  port1,           leftMotor,     tmotorNormal, openLoop)
+
+int BASEDISTANCE = 562;
+
+void drive(int distance, int b_f)
+{
+	while(abs(SensorValue[rightEncoder]) < distance)
+	{
+		if(abs(SensorValue[rightEncoder]) == abs(SensorValue[leftEncoder])) // If rightEncoder has counted the same amount as leftEncoder:
+		{
+			// Move Forward
+			motor[rightMotor] = 120 * b_f;		    // Right Motor is run at power level 120
+			motor[leftMotor]  = 120 * b_f;		    // Left Motor is run at power level 120
+		}
+		else if(abs(SensorValue[rightEncoder]) > abs(SensorValue[leftEncoder]))	// If rightEncoder has counted more encoder counts
+		{
+			// Turn slightly right
+			motor[rightMotor] = 50 * b_f;		    // Right Motor is run at power level 50
+			motor[leftMotor]  = 120 * b_f;		    // Left Motor is run at power level 120
+		}
+		else	// Only runs if leftEncoder has counted more encoder counts
+		{
+			// Turn slightly left
+			motor[rightMotor] = 120 * b_f;		    // Right Motor is run at power level 80
+			motor[leftMotor]  = 50 * b_f;		    // Left Motor is run at power level 60
+		}
+	}
+}
+
+void stopMotor(int stopTime)
+{
+	motor[rightMotor] = 0;
+	motor[leftMotor] = 0;
+	wait1Msec(stopTime);
+}
+
+void resetEncoder()
+{
+	SensorValue[rightEncoder] = 0;	  // Set the encoder so that it starts counting at 0
+	SensorValue[leftEncoder]  = 0;	  // Set the encoder so that it starts counting at 0
+}
+
+task main()
+{
+	wait1Msec(2000);							// Robot waits for 2000 milliseconds before executing program
+
+	resetEncoder();
+
+	for( int i =1; i < 6; i++)
+	{
+		drive(BASEDISTANCE * i, 1);
+		stopMotor(500);
+		resetEncoder();
+		drive(BASEDISTANCE * i, -1);
+		stopMotor(500);
+		resetEncoder();
+	}
 
 
+}
+```
 ***
 
 ## Hluti 1
 ### Færsla framm og snúningar
 * [Video](https://youtu.be/7RSFaYBU1KY)
+```c++
+
+```
