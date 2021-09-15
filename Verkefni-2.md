@@ -67,6 +67,7 @@ task main()
 
 * Ég er ekki með video af þessu
 * Ég setti Btn7U sem neyðarhnappan á fjarsteringunni
+ ![](https://github.com/Hakongard/Robotic_1/blob/main/v2b.drawio.png)
 ```c++
 #pragma config(Sensor, dgtl1,  leftEncoder,    sensorQuadEncoder)
 #pragma config(Sensor, dgtl3,  rightEncoder,   sensorQuadEncoder)
