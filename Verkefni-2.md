@@ -60,3 +60,96 @@ task main()
   }
 }
 ```
+---
+
+## Hluti 2
+### Bæta við neyðarhnappa á vélmenni og fjarsteringu
+
+* Ég er ekki með video af þessu
+* Ég setti Btn7U sem neyðarhnappan á fjarsteringunni
+```c++
+#pragma config(Sensor, dgtl1,  leftEncoder,    sensorQuadEncoder)
+#pragma config(Sensor, dgtl3,  rightEncoder,   sensorQuadEncoder)
+#pragma config(Motor,  port1,           leftMotor,     tmotorServoContinuousRotation, openLoop)
+#pragma config(Motor,  port10,          rightMotor,    tmotorServoContinuousRotation, openLoop)
+
+float BASEDEGREE = 2.8;
+int BASELENGTH = 562;
+int turnarrey[14] = {-1, 1, 1, -1, -1, 1, -1, -1 , 1, -1, -1 , 1, 1, -1}; // mínus einn er hægri en plús einn er vinstri
+
+void turn(int degree, int rightOrLeft = 1){
+	if( rightOrLeft > 0){
+		while(abs(SensorValue[rightEncoder]) < degree * BASEDEGREE){
+			motor[rightMotor] = 100;
+			motor[leftMotor] = -91;
+		}
+	}
+	else{
+		while(abs(SensorValue[leftEncoder]) < degree * BASEDEGREE){
+			motor[rightMotor] = -116;
+			motor[leftMotor] = 100;
+		}
+	}
+}
+
+// Þetta fall stopar mótorana og resetar encoderana svo ég þurfi ekki að búa til tvö föll
+void stopMotorsAndResetEncoders(int stopTime)
+{
+	motor[rightMotor] = 0;
+	motor[leftMotor] = 0;
+	wait1Msec(stopTime);
+	SensorValue[rightEncoder] = 0;
+	SensorValue[leftEncoder]  = 0;
+}
+
+void drive(int distance, int b_f = 1)
+{
+	while(abs(SensorValue[rightEncoder]) < distance)
+	{
+		if(abs(SensorValue[rightEncoder]) == abs(SensorValue[leftEncoder])) // If rightEncoder has counted the same amount as leftEncoder:
+		{
+			// Move Forward
+			motor[rightMotor] = 120 * b_f;		    // Right Motor is run at power level 120
+			motor[leftMotor]  = 120 * b_f;		    // Left Motor is run at power level 120
+		}
+		else if(abs(SensorValue[rightEncoder]) > abs(SensorValue[leftEncoder]))	// If rightEncoder has counted more encoder counts
+		{
+			// Turn slightly right
+			motor[rightMotor] = 50 * b_f;		    // Right Motor is run at power level 50
+			motor[leftMotor]  = 120 * b_f;		    // Left Motor is run at power level 120
+		}
+		else	// Only runs if leftEncoder has counted more encoder counts
+		{
+			// Turn slightly left
+			motor[rightMotor] = 120 * b_f;		    // Right Motor is run at power level 120
+			motor[leftMotor]  = 50 * b_f;		    // Left Motor is run at power level 50
+		}
+	}
+}
+
+task emergancyButton() // Bætti þessu við
+{
+	while(1 == 1){
+		if( SensorValue[button] == 1 || vexRT[Btn7U] == 1)
+			{
+				stopAllTasks();
+			}
+	}
+}
+
+task main()
+{
+	startTask(emergancyButton); // Starta taskið svo það sé hlustandi allan tíman
+	
+  wait1Msec(1000);                  // Wait 2000 milliseconds before continuing
+
+  for( int i = 0; i < 14; i++) // fer í gegnum 14 sinnum og ég nýti mer töluna til að fara í gegnum arreyið
+  	{
+  		stopMotorsAndResetEncoders(500);
+  		drive(BASELENGTH);
+  		stopMotorsAndResetEncoders(500);
+  		turn(90,turnarrey[i]);
+
+  	}
+}
+```
