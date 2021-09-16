@@ -66,7 +66,7 @@ task main()
 ## Hluti 2
 ### Bæta við neyðarhnappa á vélmenni og fjarsteringu
 
-* Ég er ekki með video af þessu
+* [Video](https://youtu.be/tdFCa3yz8Xw)
 * Ég setti Btn7U sem neyðarhnappan á fjarsteringunni
  ![](https://github.com/Hakongard/Robotic_1/blob/main/v2b.drawio.png)
 ```c++
