@@ -10,6 +10,7 @@
 #pragma config(Motor,  port1,           leftMotor,     tmotorNormal, openLoop)
 #pragma config(Motor,  port6,           clawMotor,     tmotorVex269, openLoop, reversed)
 #pragma config(Motor,  port7,           armMotor,      tmotorVex369, openLoop, reversed)
+#pragma config(Sensor, dgtl12, button,         sensorTouch)
 
  // Þetta task lætur ef annað hvort neyðarhnappurinn á vélmeninu eða hnappurninn á fjarsteringunni þá stoppar allt
 task emergancyButton()
